@@ -24,11 +24,11 @@ class PdfExportService {
                   level: 0,
                   child: pw.Text(
                     'Research Report: ${data.topic}',
-                    style: const pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold),
+                    style:  pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold),
                   ),
                 ),
                 pw.SizedBox(height: 20),
-                pw.Text('Dashboard Statistics', style: const pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+                pw.Text('Dashboard Statistics', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
                 pw.SizedBox(height: 10),
                 pw.Bullet(text: 'Total Publications: ${data.totalPublications}'),
                 pw.Bullet(text: 'Average Citations: ${data.avgCitations.toStringAsFixed(2)}'),
