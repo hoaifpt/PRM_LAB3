@@ -69,15 +69,13 @@ class HomeViewModel extends ChangeNotifier {
     return _trendData.reduce((a, b) => a.count > b.count ? a : b).year;
   }
 
-  String get topJournal =>
-      _topJournals.isEmpty ? '-' : _topJournals.first.name;
+  String get topJournal => _topJournals.isEmpty ? '-' : _topJournals.first.name;
 
   String get topAuthor => _topAuthors.isEmpty ? '-' : _topAuthors.first.name;
 
   double get avgCitation {
     if (_publications.isEmpty) return 0.0;
-    final total =
-        _publications.map((p) => p.citationCount).reduce((a, b) => a + b);
+    final total = _publications.fold<int>(0, (sum, p) => sum + p.citationCount);
     return total / _publications.length;
   }
 
@@ -95,7 +93,7 @@ class HomeViewModel extends ChangeNotifier {
     if (options != null) {
       _filterOptions = options;
     }
-    
+
     _status = SearchStatus.loading;
     _publications = [];
     _currentPage = 1;
@@ -160,7 +158,7 @@ class HomeViewModel extends ChangeNotifier {
 
   Future<void> _loadPublications() async {
     final result = await _openAlexService.searchWorks(
-      _currentTopic, 
+      _currentTopic,
       _currentPage,
       filterOptions: _filterOptions,
     );
@@ -177,9 +175,12 @@ class HomeViewModel extends ChangeNotifier {
 
   Future<void> _loadAnalytics() async {
     final results = await Future.wait([
-      _openAlexService.getTrendByYear(_currentTopic, filter: _filterOptions.toFilterParam()),
-      _openAlexService.getTopJournals(_currentTopic, filter: _filterOptions.toFilterParam()),
-      _openAlexService.getTopAuthors(_currentTopic, filter: _filterOptions.toFilterParam()),
+      _openAlexService.getTrendByYear(_currentTopic,
+          filter: _filterOptions.toFilterParam()),
+      _openAlexService.getTopJournals(_currentTopic,
+          filter: _filterOptions.toFilterParam()),
+      _openAlexService.getTopAuthors(_currentTopic,
+          filter: _filterOptions.toFilterParam()),
       _openAlexService.getMustReadPapers(_currentTopic),
       _openAlexService.getRisingPapers(_currentTopic),
       _openAlexService.getTopicBreadcrumb(_currentTopic),
